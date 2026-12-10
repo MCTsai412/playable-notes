@@ -14,18 +14,22 @@ Read this file fully, then the references when you reach the step that names the
 
 ## Workflow
 
-### 1. Read the material and build a fact sheet
+### 1. Read the material, list every concept, build a fact sheet
 
-Read every file the student gave. Extract text with page numbers (for PDFs or slides, keep a `PAGE n` marker per page) so every later fact can carry a citation like `L4 p.37` (a short name per source file, plus the page).
+Read every file the student gave. Extract text with page numbers (for PDFs or slides, keep a `PAGE n` marker per page) so every later fact can carry a citation like `L4 p.37` (a short name per source file, plus the page). Check the markers against the page numbers printed on the slides: damaged PDFs can shift every later page.
 
-Write a fact sheet to a file in the working folder (e.g. `fact-sheet.md`), together with the extracted page texts, so a checker can use them in step 4: per chapter, the concepts, the definitions, the rules of thumb, the pros and cons the material lists, the procedures (algorithms, proofs, derivations, calculations), each with its page. This is the only source the questions may draw on. If the material does not say something, the game does not teach it as fact. When a question needs an inference beyond the slides, label its answer "Inference — not stated in the material".
+First write a **concept inventory**: go page by page and list every concept, definition, formula, method, measure and procedure with its page, as a table, without summarising (a cheaper model is fine for this). Summaries keep what is easy to ask about and drop the rest; the first game built from a summary missed most of a page of distance measures. The inventory is what step 4 must cover.
+
+Then write a fact sheet to a file in the working folder (e.g. `fact-sheet.md`), together with the extracted page texts, so a checker can use them in step 4: per chapter, the concepts, the definitions, the rules of thumb, the pros and cons the material lists, the procedures (algorithms, proofs, derivations, calculations), each with its page. This is the only source the questions may draw on. If the material does not say something, the game does not teach it as fact. When a question needs an inference beyond the slides, label its answer "Inference — not stated in the material".
+
+If the course has formulas, read `references/math-and-calculation.md` now: extracted formulas are garbled and must be rewritten and checked against the page images.
 
 If there are past exams or sample questions, study them closely: **the game's questions should sound like the real exam.** Note the question style (scenarios with characters? short definitions? calculations? "which method and why"?), recurring characters or company names, and what the teacher seems to care about. This matters more than any game feature.
 
 ### 2. Ask the student a few things (or infer them)
 
 Ask only what you cannot infer, in one short round:
-- Exam date and format (multiple choice, short answer, hand calculation, open book, cheat sheet allowed?).
+- Exam date and format (multiple choice, short answer, hand calculation, open book, cheat sheet or calculator allowed?).
 - Which chapters are in scope, and which feel hardest.
 - Language of questions (match the exam) and of the interface.
 - Where they will play (phone on the bus, laptop at a desk) and for how long per session.
@@ -42,17 +46,19 @@ Write a pitch of 4–6 lines: the world and the player's role, how progress is s
 ### 4. Write the questions
 
 Read `references/question-design.md`. In short:
+- **Write from the concept inventory, and cover every concept.** After writing, build a coverage matrix (concept × questions); a concept with no question needs a written reason, or the game is not ready.
 - Each concept gets questions in two forms that are not the same question twice: one for the pre-test and one for the post-test (same concept, new scenario).
 - The main type is **two-stage**: pick the answer, then pick the reason. Both must be right. Wrong options come from real misconceptions.
 - Every question has an "I guessed" toggle; a guessed right answer counts half and comes back later.
 - A few free-response questions per chapter, self-graded against a model answer.
-- Every question carries its explanation and page citation, shown right after answering.
+- Every question carries its explanation and page citation, shown right after answering, and a hint ladder (formula and page → first step → setup → worked solution) so no one is stuck with only trial and error.
+- If the exam calculates, so does the game: numeric answers with tolerance, generated variants, and answers computed by code (`references/math-and-calculation.md`).
 
-Then verify: give the fact sheet's source text and the question bank to a separate checker (a cheaper model is fine) with the job "for each question, does the keyed answer agree with the material, is the page right, does anything go beyond the material?". Fix or drop what fails, and tell the student what was dropped. Do not ship unverified answers.
+Then verify: give the fact sheet's source text and the question bank to a separate checker (a cheaper model is fine) with the job "for each question, does the keyed answer agree with the material, is the page right, does anything go beyond the material?". Ask it to reply in text rather than write files. Fix or drop what fails, and tell the student what was dropped. After the last change, check again whatever changed. Do not ship unverified answers.
 
 ### 5. Turn procedures into hands-on workshops
 
-If the course has procedures the exam makes students carry out by hand (building a tree, running an algorithm step by step, a derivation, a balance sheet, a proof), build an interactive workshop for each, where the student does every step and the game checks each step. See the workshop section of `references/question-design.md`. Workshops are where students learn the most and where the game feels least like a test, so treat them as first-class levels, not extras.
+If the course has procedures the exam makes students carry out by hand (building a tree, running an algorithm step by step, a derivation, a balance sheet, a proof), build an interactive workshop for each, where the student does every step and the game checks each step. A workshop must teach the material's method, not a pattern that can be cracked by trial and error: show its chapter and pages, keep every finished step visible with why it was done, give hints on every step, and end with a recap of the whole solution. See the workshop section of `references/question-design.md`. Workshops are where students learn the most and where the game feels least like a test, so treat them as first-class levels, not extras.
 
 ### 6. Pictures that help without giving away answers
 
@@ -74,11 +80,12 @@ Also in `references/report-and-save.md`. Save after every answer, show where pro
 
 Build one self-contained HTML file (inline CSS, JS, SVG; web fonts optional with fallbacks). Once it grows past a few hundred lines, keep the source in small files (style, question banks, engine, each workshop) and join them with a short script, e.g. `cat head.html <(echo '<script>') bank*.js app.js ws_*.js <(echo '</script>') > game.html`; the question bank alone is often the biggest part.
 
-Then play it yourself in a browser if you have one, and go through `references/qa-checklist.md`. If you can take screenshots (desktop, phone width, dark mode), have a separate agent judge them against the checklist rather than grading your own visuals; if you cannot, ask the student to open the game on a laptop and a phone and send screenshots. Fix, then deliver: publish it where the student can open it (an artifact or page if the environment offers one, else the HTML file), and tell them in a few lines how to play, how saving works, and what was dropped in verification.
+Then play it yourself in a browser if you have one (serve large files from localhost), drive every workshop from start to end with a script at phone width, and go through `references/qa-checklist.md`. If you add questions after the student has started playing, follow "Adding questions after release" in `references/report-and-save.md` so no progress is lost. If you can take screenshots (desktop, phone width, dark mode), have a separate agent judge them against the checklist rather than grading your own visuals; if you cannot, ask the student to open the game on a laptop and a phone and send screenshots. Fix, then deliver: publish it where the student can open it (an artifact or page if the environment offers one, else the HTML file), and tell them in a few lines how to play, how saving works, and what was dropped in verification.
 
 ## Hard rules and why
 
 - **Facts only from the material, with pages.** A review game that teaches one wrong fact costs more than it gains, and the student cannot tell which one.
+- **Cover everything, or say what is missing.** A student who finishes the game believes they have reviewed the course. A skipped concept is invisible to them, so every gap must be listed.
 - **The exam's style beats the game's style.** If the teacher writes scenario questions, the game writes scenario questions, even inside a fantasy theme.
 - **Never punish.** No losing XP, lives that lock content, or forced timers. Frustration ends review sessions; the student should always be able to keep going.
 - **Don't reproduce the course material wholesale.** Paraphrase and cite pages; quote only short definitions. The game is for studying the course, not a copy of it. If the student wants to share or publish the game, remind them the questions are derived from their teacher's material.
@@ -87,7 +94,8 @@ Then play it yourself in a browser if you have one, and go through `references/q
 ## References
 
 - `references/game-concepts.md` — finding a concept, the variation deck, seeds. Read at step 3.
-- `references/question-design.md` — question types, distractors, pre/post pairs, workshops, verification brief. Read at steps 4–5.
+- `references/question-design.md` — coverage gate, question types, distractors, pre/post pairs, hint ladder, workshops, verification brief. Read at steps 4–5.
+- `references/math-and-calculation.md` — formulas, math display, numeric answers, generated and code-checked calculation questions, derivation question types. Read at step 1 if the course has formulas.
 - `references/motivation.md` — reward mechanics menu and anti-frustration rules. Read at step 7.
 - `references/report-and-save.md` — weakness report logic and save/backup code. Read at steps 8–9.
 - `references/qa-checklist.md` — what to test before delivering, including bugs that recur. Read at step 10.

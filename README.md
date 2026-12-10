@@ -23,6 +23,9 @@ Most "gamified" study tools wrap the same quiz in the same points-and-badges she
 | An "I guessed" toggle: guessed answers count half and return later | How progress is shown |
 | Pre-test → read the cited pages → post-test with new scenarios | What one round feels like (the core loop) |
 | Every fact taken from the material, with a page citation, checked by a second model | What the player earns and what it is for |
+| Every concept in the material covered, checked with a coverage matrix | |
+| A hint ladder on every question and workshop step, so no one is stuck with trial and error | |
+| For math courses: rendered formulas, numeric answers with tolerance, answers computed by code | |
 | Hands-on workshops for procedures the exam asks you to do by hand | Art direction: palette, type, drawing style |
 | Pictures chosen from the scenario, never from the answer | |
 | A self-analysing report: weakest concepts, pages to re-read, a mistakes mode, a cheat-sheet draft | |
@@ -32,10 +35,10 @@ The fixed layer is what improves exam results. The variable layer is what keeps 
 
 ## How it works
 
-1. **Read the material** and write a fact sheet in which every item carries a page citation. Past exams are studied for question style.
+1. **Read the material**, list every concept page by page, and write a fact sheet in which every item carries a page citation. Past exams are studied for question style.
 2. **Ask a few questions** (exam date and format, scope, language, device), or infer them when the student says "just make it".
 3. **Invent a concept** using a variation deck of five axes, and pitch it in 4–6 lines before building.
-4. **Write and verify the questions.** A separate model checks every keyed answer and citation against the source text, and anything that fails is fixed or dropped.
+4. **Write and verify the questions**, covering every concept in the list. A separate model checks every keyed answer and citation against the source text, and anything that fails is fixed or dropped.
 5. **Build workshops** for hand-worked procedures such as algorithms, derivations and calculations.
 6. **Add pictures, rewards, the report and saving**, all following the rules in `references/`.
 7. **Build, play-test and check** against a QA checklist that lists bugs found in real games, then deliver.
@@ -69,7 +72,8 @@ playable-notes/
 ├── SKILL.md                         workflow and hard rules
 └── references/
     ├── game-concepts.md             finding a concept; the variation deck; seeds
-    ├── question-design.md           two-stage questions, pre/post pairs, workshops, verification
+    ├── question-design.md           coverage gate, two-stage questions, hint ladder, workshops, verification
+    ├── math-and-calculation.md      formulas, math display, numeric answers, code-checked calculations
     ├── motivation.md                reward mechanics written as purposes; anti-frustration rules
     ├── report-and-save.md           self-analysing report; saving, backup and cloud save
     └── qa-checklist.md              what to test before delivery, including recurring bugs

@@ -1,6 +1,6 @@
 # Motivation: rewards that pull the student forward
 
-Players in the original game said two things: a plain quiz "looks like an exam paper" and kills motivation, and even a nice quest map "gets boring after a while" without something to earn and come back for. They also worried that time limits would be frustrating. The mechanics below answer those three points. Pick a coherent subset that fits your concept; you do not need all of them, and each should be dressed in the world's language (a clinic earns reputation and equipment, not "XP and items").
+Players in the original game raised three points: a plain quiz "looks like an exam paper" and kills motivation, and even a nice quest map "gets boring after a while" without something to earn and come back for. They also worried that time limits would be frustrating. The mechanics below answer those three points. Pick a coherent subset that fits your concept; you do not need all of them, and each should be dressed in the world's language (a clinic earns reputation and equipment, not "XP and items").
 
 ## Progress you can see
 - A visible place in the world in the world's own form (the floor being built, the case board filling up, a marker on a route) and a single **"next step" button** that always says what to do now.
@@ -38,6 +38,8 @@ Purposes that worked. Re-invent each as an object from your world; the example g
 
 ## Anti-frustration rules
 - Nothing is ever taken away: no point loss, no lives, no expiring progress.
+- **Every question and workshop step has a path that does not depend on luck**: the hint ladder in `question-design.md`. A power-up that removes options is a bonus, not the only help; it does nothing for calculations.
+- Mix one or two easier questions into each round of hard material, and let the student put a question off until later.
 - A wrong answer always shows why, then moves on.
 - "Practise my mistakes" mode with no timer and no penalty.
 - Every screen has a working way out (see the exit-button bug in `qa-checklist.md`).

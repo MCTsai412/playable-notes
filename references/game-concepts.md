@@ -26,7 +26,7 @@ Choose one option on each axis. If the student has played a game from this skill
 - Survival / management: keep a station, ship or town running through the semester's "days".
 
 **Progression shape** (how the student sees how far they are)
-- Path or map with stops · tech tree / skill tree · building that grows floor by floor · collection album with empty slots · calendar counting down to the exam · rank ladder · a picture that fills in as concepts are mastered · story chapters.
+- Path or map with stops · tech tree / skill tree · building that grows floor by floor · collection album with empty slots · calendar counting down to the exam · rank ladder · a picture that fills in as concepts are mastered · story chapters · progress as the course's own operation (a noisy image that really gets filtered clearer, a signal that gets cleaner, a reaction that completes).
 
 **Core loop** (what one round feels like)
 - Answer a run of questions in a level · serve customers (each order is a question) · investigate a case (pick evidence + reasoning) · duel (your answer vs a rival's wrong answer) · craft (combine correct ideas into an item) · triage (sort incoming cases into the right method) · repair (find what is wrong in a worked example).

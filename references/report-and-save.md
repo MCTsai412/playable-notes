@@ -26,7 +26,7 @@ function studyPlan(){
     if (q.set !== 'pre' && miss) { w += q.type === 'free' ? 2 : 3; why.push('missed in the post-test'); }
     if (q.set === 'pre' && miss) { w += solid.has(q.c) ? 0.5 : 2; why.push(solid.has(q.c) ? 'missed in pre-test, fixed later' : 'missed in the pre-test'); }
     if (a.g) { w += 1; why.push('guessed'); }
-    if (a.h) { w += 1; why.push('needed a hint'); }
+    if (a.h) { w += 0.5 * a.h; why.push('needed a hint'); }   // h = deepest hint layer used, 0–4
     if (a.fix) { w *= 0.5; why.push('later right in review'); }
     if (!w) continue;
     const o = C.get(q.c) || {c:q.c, ch:q.ch, w:0, why:new Set(), pages:new Set(), key:'', kw:0};
@@ -38,7 +38,7 @@ function studyPlan(){
 }
 ```
 
-Store per answer: `{s: score 0|0.5|1, g: guessed, h: hint used, fix: set true when a later review or mistakes round answers it right, at: timestamp}`.
+Store per answer: `{s: score 0|0.5|1, g: guessed, h: deepest hint layer used (0 = none, 4 = worked solution), fix: set true when a later review or mistakes round answers it right, at: timestamp}`.
 
 ## Saving
 
@@ -48,8 +48,9 @@ Students lose progress more often than you expect (cleared browser, private wind
 - **Show where progress lives** in the top bar: a small pill, e.g. green "Cloud" when saved to an account, grey "Local" when only in this browser, and a yellow "Back up!" with a gentle nudge animation when it needs a backup. On phones show the icon only.
 - **Remind** every ~10 answers since the last backup when there is no account save: a card on the home screen and on end-of-round screens with one button, **"Download backup file"**, and a link to the save page.
 - **Save page**: plain statement of where progress is kept and what loses it; last backup time; download backup file; a save code (the JSON) to copy; import from file or pasted code; reset with a two-click confirm.
-- **Downloads may be blocked** in sandboxed pages. Use the host's download capability if it has one, else try `navigator.clipboard.writeText` and say "save code copied", else send the student to the save page to copy by hand. Mark the backup time only when one of these succeeded.
+- **Downloads may be blocked** in sandboxed pages. Use the host's download capability if it has one (with a timeout of a few seconds: such calls can hang for a minute), else try `navigator.clipboard.writeText` and say "save code copied", else send the student to the save page to copy by hand. Mark the backup time only when one of these succeeded.
 - **Migrate old saves**: when you add fields, fill defaults in one `fix()` function run after every load and import, so saved progress from an older version keeps working. Never change the storage key.
+- **Adding questions after release** (students are often mid-way through): never rename or delete a question id or workshop key. Mark new questions (e.g. `nw:1`) and compute stars, unlocks and badges both over all questions and over the old ones only, keeping the better result, so a student never loses a star because the bank grew. Test by loading a half-finished save from before the change and comparing stars, unlocks, badges, currency and items.
 
 ### Per-user cloud save, when the host offers it
 
