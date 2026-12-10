@@ -39,7 +39,7 @@ Choose one option on each axis. If the student has played a game from this skill
 - Type pairing that fits (a rounded display face for playful, a slab or condensed face for industrial, a serif for archive or history, a monospace for hacker).
 - Characters: the exam's own characters if it has some; otherwise a small cast that fits the world. Draw them in inline SVG with a consistent style.
 
-**Mode of the timed or bonus game** (optional): rush hour, storm, final exam boss, speed round, lightning duel.
+**Review days**: how the world shows that some concepts are due today (patients back for a check-up, cases reopened, plants ready to tend). An optional speed round on mastered concepts can be a rush hour or a final boss.
 
 ## Seeds
 
@@ -50,10 +50,9 @@ Starting points, not templates. Twist them for the course.
 - **Kitchen of methods** (any course with many "which method fits" questions, such as data mining, ML, research methods): orders arrive; choose the technique (recipe) and why; ingredients come from workshops.
 - **Detective cases** (law, economics, causal inference, debugging): each chapter is a case; answers are evidence; the reasoning stage is "explain how you know".
 - **Tech-tree expedition** (engineering, CS systems, chemistry): unlock tools in prerequisite order; workshops are where tools are forged.
-- **Museum curator** (art history, archaeology, biology taxonomy): classify and place specimens; the museum's halls fill up.
 - **Mission control** (physics, control, aerospace, networking): each question keeps a mission on course; mistakes cause recoverable alerts, never failures.
 - **Card duel league** (definitions-heavy subjects, languages): concepts are cards; beat rival cards by explaining the difference.
-- **Garden or ecosystem** (slow, spaced review over weeks): concepts are plants that wilt over days and need review to bloom.
+- **Garden or ecosystem** (fits the review queue well): concepts are plants; each review on a later day makes them grow a stage, and nothing dies when a day is missed.
 - **Heist** (math proofs, algorithms): each step of a procedure is a lock to crack in order.
 
 ## Check the concept before building
