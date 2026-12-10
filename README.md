@@ -1,51 +1,95 @@
 # playable-notes
 
-A Claude skill that turns your course material (lecture slides, notes, textbook chapters, past exams) into a fun, single-file review game, with a **different game for every course**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Agent Skill](https://img.shields.io/badge/Claude-Agent%20Skill-d97757)
 
-Give it the PDFs and say something like "make me a review game for my final" or 「把講義做成複習遊戲」. The agent reads the material, proposes a game concept that fits the subject (a diagnostic clinic for pharmacology, a newsroom for history, a kitchen of methods for machine learning…), writes questions in the style of your real exam, builds the game as one HTML file and checks it before handing it over.
+**Turn course material into a review game designed for that course.**
 
-## What stays the same in every game
+`playable-notes` is an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) for Claude. Give it your lecture slides, notes, textbook chapters or past exams, and it builds a single-file HTML game for exam review. Every question is grounded in your material and cites its page. The game concept is invented for each course rather than copied from a template, so a pharmacology deck and a statistics deck should not produce the same game with only the words changed.
 
-These are what make the game improve your grade, so the skill keeps them fixed:
+<p align="center">
+  <img src="docs/example-map.png" alt="Home screen of an example game: a sea chart with one island per chapter, a player profile, the next pre-test and side-quest workshops" width="49%">
+  <img src="docs/example-shop.png" alt="Shop screen of the same game, where coins buy cosmetic hats and outfits" width="49%">
+</p>
+<p align="center"><sub>One game the skill produced for a graduate data-mining course. Games for other courses use a different world, loop and look.</sub></p>
 
-- **Retrieval with reasons**: pick the answer, then the reason. Both must be right.
-- **"I guessed"** toggle: honest guesses count half and come back later.
-- **Pre-test → read the pages → post-test**, with new scenarios for the same concepts.
-- **Every fact comes from your material, with a page number**, checked by a second model; unverifiable questions are dropped.
-- **Hands-on workshops** for procedures you must do by hand on the exam.
-- **Pictures that never give away the answer.**
-- **A report that analyses itself**: a study plan with pages to re-read, a mistakes mode and a cheat-sheet draft.
-- **Visible saving** with backup reminders, plus per-user cloud save where the host offers it.
+## Why
 
-## What changes every time
+Most "gamified" study tools wrap the same quiz in the same points-and-badges shell, and the novelty wears off quickly. This skill separates two layers:
 
-The world and your role, how progress is shown, what one round feels like, what you earn and what it buys, and the art direction. See `references/game-concepts.md`.
+| Fixed in every game: the learning core | Different in every game: the game layer |
+|---|---|
+| Two-stage questions: choose the answer, then the reason | World and the player's role |
+| An "I guessed" toggle: guessed answers count half and return later | How progress is shown |
+| Pre-test → read the cited pages → post-test with new scenarios | What one round feels like (the core loop) |
+| Every fact taken from the material, with a page citation, checked by a second model | What the player earns and what it is for |
+| Hands-on workshops for procedures the exam asks you to do by hand | Art direction: palette, type, drawing style |
+| Pictures chosen from the scenario, never from the answer | |
+| A self-analysing report: weakest concepts, pages to re-read, a mistakes mode, a cheat-sheet draft | |
+| Visible saving, backup reminders and optional per-user cloud save | |
 
-## Install
+The fixed layer is what improves exam results. The variable layer is what keeps a student coming back.
 
-- **Claude Code**: copy this folder to `~/.claude/skills/playable-notes/`.
-- **Claude.ai / Claude desktop**: zip the folder (or use the `.skill` package from Releases) and upload it under Settings → Capabilities → Skills.
+## How it works
 
-## Files
+1. **Read the material** and write a fact sheet in which every item carries a page citation. Past exams are studied for question style.
+2. **Ask a few questions** (exam date and format, scope, language, device), or infer them when the student says "just make it".
+3. **Invent a concept** using a variation deck of five axes, and pitch it in 4–6 lines before building.
+4. **Write and verify the questions.** A separate model checks every keyed answer and citation against the source text, and anything that fails is fixed or dropped.
+5. **Build workshops** for hand-worked procedures such as algorithms, derivations and calculations.
+6. **Add pictures, rewards, the report and saving**, all following the rules in `references/`.
+7. **Build, play-test and check** against a QA checklist that lists bugs found in real games, then deliver.
+
+## Installation
+
+**Claude Code**
+
+```bash
+git clone https://github.com/MCTsai412/playable-notes ~/.claude/skills/playable-notes
+```
+
+**Claude.ai / Claude desktop app**
+
+Download this repository as a ZIP and upload it under **Settings → Capabilities → Skills**.
+
+## Usage
+
+Put your course files in the working folder (or attach them) and ask in your own words, for example:
+
+> Here are my lecture slides and last year's midterm. Make me a review game for the final on Friday.
+
+> 把這學期的講義做成複習遊戲，期末考是選擇題加簡答。
+
+The skill also triggers on requests such as "gamify my notes", "make a quiz game for my course" or 「考前練習」. Expect the agent to ask a short round of questions and, if you are around, to show you a game pitch before it builds.
+
+## Repository structure
 
 ```
-SKILL.md                         workflow and hard rules
-references/game-concepts.md      inventing a concept; the variation deck; seeds
-references/question-design.md    two-stage questions, pre/post pairs, workshops, verification
-references/motivation.md         reward mechanics as purposes, anti-frustration rules
-references/report-and-save.md    self-analysing report, saving and backup
-references/qa-checklist.md       what to test, including bugs that really happened
+playable-notes/
+├── SKILL.md                         workflow and hard rules
+└── references/
+    ├── game-concepts.md             finding a concept; the variation deck; seeds
+    ├── question-design.md           two-stage questions, pre/post pairs, workshops, verification
+    ├── motivation.md                reward mechanics written as purposes; anti-frustration rules
+    ├── report-and-save.md           self-analysing report; saving, backup and cloud save
+    └── qa-checklist.md              what to test before delivery, including recurring bugs
 ```
 
-## Example
+## Design principles
 
-<!-- TODO: screenshots of the Data Mining review game (desktop + phone) go here. Screenshots only; the game's questions are not published. -->
+- **Facts only from the material, with pages.** A review game that teaches one wrong fact costs more than it gains.
+- **The exam's style beats the game's style.** If the teacher writes scenario questions, so does the game.
+- **Never punish.** No lost progress, no locked content, no forced timers.
+- **No personal data** in the game unless the student asks for it.
 
+## Course material and copyright
 
-## A note on course material
+Games made with this skill are built from your teachers' material. Use them for your own study, or share them with classmates where your course allows it. Do not publish them without permission. The example game shown above was built from a graduate data-mining course; its questions are not included in this repository.
 
-Games made with this skill are built from your teachers' material. Keep them for your own study, or share them with classmates where your course allows it; don't publish them widely without permission.
+## Feedback
+
+Issues and pull requests are welcome, especially reports of games that looked too much like earlier ones, or questions that drifted from the source material.
 
 ## License
 
-MIT, see `LICENSE`.
+[MIT](LICENSE)

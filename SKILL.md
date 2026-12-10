@@ -35,7 +35,7 @@ If the student says "just make it", decide yourself and say what you assumed.
 
 ### 3. Invent the game concept
 
-Read `references/game-concepts.md`. It explains how to find a concept that fits this course, gives a deck of axes to vary (world, progression shape, core loop, reward economy, art direction) and lists seeds. Do not default to the first seed or to the combination that `references/game-concepts.md` names as the earlier example game.
+Read `references/game-concepts.md`. It explains how to find a concept that fits this course, gives a deck of axes to vary (world, progression shape, core loop, reward economy, art direction) and lists seeds. Do not default to the first seed or to the combination that `references/game-concepts.md` describes as the earlier example game.
 
 Write a pitch of 4–6 lines: the world and the player's role, how progress is shown, what one round feels like, what rewards exist, the visual style (palette, type, drawing style). Show it to the student before building if they are around; one sentence of their feedback here saves a rebuild.
 
