@@ -93,7 +93,7 @@ If you can start subagents, split the work; most of it does not need your strong
 - **Scripts, not models:** cue checks (`scripts/cue_check.py`), calculation answers, coverage counts, page-marker checks. They cost nothing and do not miss.
 - **Checkers (a cheap model):** source agreement, with the brief in `references/question-design.md`, sending back text. A model that looks at screenshots judges the visuals.
 
-Every writer writes to its own file and you merge; checkers reply in text. Give each one the exact output format, so merging is a script.
+Every writer works in its own folder, scratch scripts included, and writes only its own chapter's ids; you merge and check that no id is missing or duplicated. Checkers reply in text. Give each one the exact output format, so merging is a script.
 
 ## Hard rules and why
 
