@@ -55,7 +55,7 @@ Read `references/question-design.md`. In short:
 - Every question carries an explanation shown right after answering: the deciding principle with its page, and what is wrong with the option the student chose. It also has a hint ladder that ends in a worked solution.
 - If the exam calculates, so does the game: numeric answers with tolerance, generated variants, and answers computed by code (`references/math-and-calculation.md`).
 
-Then verify: run the cue checks in `references/question-design.md`, then give the fact sheet's source text and the question bank to a separate checker (a cheaper model is fine) with the verification brief there. Ask it to reply in text rather than write files. Fix or drop what fails, and tell the student what was dropped. After the last change, check again whatever changed. Do not ship unverified answers.
+Then verify: run `scripts/cue_check.py` on the bank exported as JSON (see the cue checks in `references/question-design.md`) and fix what fails, then give the fact sheet's source text and the question bank to a separate checker (a cheaper model is fine) with the verification brief there. Ask it to reply in text rather than write files. Fix or drop what fails, and tell the student what was dropped. After the last change, check again whatever changed. Do not ship unverified answers.
 
 ### 5. Turn procedures into hands-on workshops
 
@@ -83,6 +83,18 @@ Build one self-contained HTML file (inline CSS, JS, SVG; web fonts optional with
 
 Play it in a browser (serve large files from localhost), drive every workshop from start to end with a script at phone width, and go through `references/qa-checklist.md`. Have a separate agent judge screenshots (desktop, phone, dark mode) against the checklist rather than grading your own visuals; if you cannot take screenshots, ask the student for some. Fix, then deliver: publish it where the student can open it (an artifact or page if the environment offers one, else the HTML file), and tell them in a few lines how to play, how reviews and saving work, and what was dropped in verification.
 
+## Who does what
+
+If you can start subagents, split the work; most of it does not need your strongest model. If you cannot, do the same steps yourself, in the same order.
+
+- **You (the main agent):** the student's questions, the concept inventory's scope, the coverage gate, the game concept, the engine, and putting the pieces together. These need judgement across the whole course.
+- **Writers, one per chapter, in parallel (a mid-tier model):** each gets the fact sheet and page texts of its own chapter, the exam-style notes, the data fields and one finished example question, never the whole course. It writes the stem, the correct answer and reason, the explanation and the hints. Split by chapter, not by task: every agent you add must read its source again, so three agents on one chapter cost three readings.
+- **A second writer for wrong options and their notes (`m`):** give it each question with its correct answer and reason, the chapter's fact sheet, and the page texts. Wrong entries are as long and as specific as the correct one. Across the bank, the correct entry should be the longest, the shortest and in between about equally often. Notes state only what the page text says: check each against the page, not against the fact sheet's summary. The author of the correct answer tends to make it the longest and the most careful; in one tested game the correct reason was the longest in 82% of items, so a student could pass by picking the longest.
+- **Scripts, not models:** cue checks (`scripts/cue_check.py`), calculation answers, coverage counts, page-marker checks. They cost nothing and do not miss.
+- **Checkers (a cheap model):** source agreement, with the brief in `references/question-design.md`, sending back text. A model that looks at screenshots judges the visuals; treat its reports as leads and measure them in the browser before changing anything.
+
+Every writer works in its own folder, scratch scripts included, and writes only its own chapter's ids; you merge and check that no id is missing or duplicated. Trust the scripts over what a writer says it did: writers report changes they did not make. Checkers reply in text. Give each one the exact output format, so merging is a script.
+
 ## Hard rules and why
 
 - **Facts only from the material, with pages.** A review game that teaches one wrong fact costs more than it gains, and the student cannot tell which one.
@@ -101,3 +113,4 @@ Play it in a browser (serve large files from localhost), drive every workshop fr
 - `references/motivation.md` — reward purposes and anti-frustration rules. Read at step 7.
 - `references/report-and-save.md` — concept state, review queue, study plan, saving. Read at steps 8–9.
 - `references/qa-checklist.md` — what to test before delivering. Read at step 10.
+- `scripts/cue_check.py` — answer-giveaway checks on the question bank (Python 3, standard library only). Run at step 4.

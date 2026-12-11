@@ -1,6 +1,6 @@
 # QA checklist
 
-Play the game in a real browser before delivering. Then give screenshots (desktop ~1400px wide, phone ~375px, light and dark) and this list to a separate agent; do not grade your own visuals. Tell it if the screenshot tool crops the page, or it will report clipping that is not there.
+Play the game in a real browser before delivering. Then give screenshots (desktop ~1400px wide, phone ~375px, light and dark) and this list to a separate agent; do not grade your own visuals. Headless browsers set to a narrow window often crop the right edge, which a viewer may mistake for overflow: take phone shots of the page inside a 375px iframe with a margin around it, at full page height. Check overflow with a script (`scrollWidth` against the width) before giving the shots and after each fix, and confirm every reported failure that way before fixing it.
 
 ## Problems that happened in earlier games (check each)
 

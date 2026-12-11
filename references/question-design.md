@@ -58,7 +58,7 @@ A short prompt the exam might ask ("Explain why …", "Compare … and …"). Sp
 
 ## Data fields
 
-Per question: `id`, `ch`, `set` (pre | post | mix), `c` (the inventory row, used by the report), `q`, `o` and `r` (correct first in the data; shuffle at display), `e` (explanation), `m` (one line per wrong option or reason: what it gets wrong), `p` (source + page), `hints` (layers 1–4); free response adds `type:'free'`, `a` (model answer) and `units`; numeric steps add `ans` and tolerances (see `math-and-calculation.md`).
+Per question: `id`, `ch`, `set` (pre | post | mix), `c` (the inventory row, used by the report), `q`, `o` and `r` (correct first in the data; shuffle at display), `e` (explanation), `m` as `{o:[...], r:[...]}`, aligned index by index with `o` and `r`, first entry empty (it is the correct one), every other entry one line on what that option or reason gets wrong, from the page text, `p` (source + page), `hints` (layers 1–4); free response adds `type:'free'`, `a` (model answer) and `units`; numeric steps add `ans` and tolerances (see `math-and-calculation.md`).
 
 ## Workshops: procedures done by hand
 
@@ -78,7 +78,7 @@ Good workshops: building a decision tree, agglomerative clustering, FP-tree cons
 
 ## Verification
 
-**Cue checks first** (a script over the bank): the correct option is the longest in more than about a third of items; correct positions are not spread; words shared only between the stem and the correct option; "always/never"; "all of the above"; a correct option copied verbatim from the slides. Generated questions often have such flaws, and rules catch them more reliably than a model does. Fix what is flagged.
+**Cue checks first** (a script over the bank): the correct option or reason is the longest, or the shortest, in more than about a third of items (`scripts/cue_check.py` does the length checks); correct positions are not spread; words shared only between the stem and the correct option; "always/never"; "all of the above"; a correct option copied verbatim from the slides. Generated questions often have such flaws, and rules catch them more reliably than a model does. Fix what is flagged.
 
 **Then a separate checker**, with this brief:
 
