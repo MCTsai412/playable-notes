@@ -6,8 +6,8 @@ without knowing the material. Standard library only.
 
 Input: a JSON file holding a list of questions with the fields from
 references/question-design.md: `id`, `q`, `o` (options) and `r` (reasons),
-correct entry FIRST in each list, plus optional `m` (one note per wrong
-option and reason). Other fields are ignored; questions without `o` are
+correct entry FIRST in each list, plus optional `m` = {o:[...], r:[...]}
+aligned with `o` and `r` (first entry empty, one note per wrong entry). Other fields are ignored; questions without `o` are
 skipped (free response, numeric).
 
 Usage:
@@ -47,22 +47,24 @@ def norm(text):
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", str(text).lower())).strip()
 
 
-def longest_share(items, key):
-    """Share of items whose correct entry (index 0) is strictly the longest."""
+def longest_share(items, key, shortest=False):
+    """Share of items whose correct entry (index 0) is strictly the longest (or shortest)."""
     n = hits = 0
     flagged = []
     for q in items:
         opts = q.get(key)
         if not isinstance(opts, list) or len(opts) < 2:
             continue
+        if all(re.fullmatch(r"[\s\d.,+\-−×/%^()]*", str(x)) for x in opts):
+            continue  # numeric options: length says nothing
         n += 1
         lens = [length(x) for x in opts]
         others = lens[1:]
-        if lens[0] > max(others):
+        if (lens[0] < min(others)) if shortest else (lens[0] > max(others)):
             hits += 1
             ratio = lens[0] / (sum(others) / len(others) or 1)
-            flagged.append((ratio, q["id"]))
-    flagged.sort(reverse=True)
+            flagged.append((1 / ratio if shortest and ratio else ratio, q["id"]))
+    flagged.sort(key=lambda t: (t[0], str(t[1])), reverse=True)
     return n, hits, flagged
 
 
@@ -93,9 +95,10 @@ def main():
         fail = True
         print(f"FAIL duplicate ids: {dup[:a.limit]}\n")
 
-    # 2. Correct entry is the longest. Chance level is 1/k; above ~1/3 a student can win by length.
-    for key, label in (("o", "answer"), ("r", "reason")):
-        n, hits, flagged = longest_share(items, key)
+    # 2. Correct entry is the longest or the shortest. Chance level is 1/k; above ~1/3 a student
+    # can win by length. Fixing "longest" alone tends to push writers to make it the shortest.
+    for key, label, short in (("o", "answer", False), ("r", "reason", False), ("o", "answer", True), ("r", "reason", True)):
+        n, hits, flagged = longest_share(items, key, short)
         if not n:
             continue
         sized = [len(q.get(key)) for q in items if isinstance(q.get(key), list) and len(q.get(key)) >= 2]
@@ -103,9 +106,10 @@ def main():
         share = hits / n
         bad = share > max(1 / 3, 1.25 / max(k, 1))
         fail |= bad
-        print(f"{'FAIL' if bad else 'ok  '} correct {label} is the longest in {hits}/{n} ({share:.0%}; chance about {1/max(k,1):.0%})")
+        word = "shortest" if short else "longest"
+        print(f"{'FAIL' if bad else 'ok  '} correct {label} is the {word} in {hits}/{n} ({share:.0%}; chance about {1/max(k,1):.0%})")
         if bad:
-            print("     worst (correct length / mean of the others):")
+            print("     worst (how many times " + ("shorter than" if short else "longer than") + " the mean of the others):")
             for ratio, qid in flagged[:a.limit]:
                 print(f"       {qid}  x{ratio:.1f}")
         print()
@@ -148,10 +152,16 @@ def main():
     else:
         missing = []
         for q in items:
-            need = max(len(q.get("o") or []) - 1, 0) + max(len(q.get("r") or []) - 1, 0)
-            have = len(q.get("m") or [])
-            if have < need:
-                missing.append(f"{q['id']} ({have}/{need})")
+            m = q.get("m") or {}
+            for key in ("o", "r"):
+                opts = q.get(key) or []
+                notes = (m.get(key) or []) if isinstance(m, dict) else []
+                gaps = [i for i in range(1, len(opts)) if i >= len(notes) or not str(notes[i]).strip()]
+                if not isinstance(m, dict):
+                    gaps = ["m is not {o:[...], r:[...]}"]
+                if gaps:
+                    missing.append(f"{q['id']} {key}: {gaps}")
+                    break
         fail |= bool(missing)
         print(f"{'FAIL' if missing else 'ok  '} wrong-option notes `m` missing: {len(missing)}")
         for line in missing[:a.limit]:
