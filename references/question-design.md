@@ -29,9 +29,16 @@ Both must be right for credit. Record which stage failed.
 It catches lucky guesses and memorised keywords, and the reason options teach the distinctions the exam grades. The report lists "right answer, wrong reason" separately.
 
 - Wrong answers come from **real misconceptions**: the method that sounds right by keyword, the rule from a neighbouring chapter, a true statement that does not answer the question, a reversed condition.
-- Wrong reasons are plausible sentences, some true but irrelevant. Take the correct reason's wording from the material, paraphrased.
-- Options of similar length; vary the position of the correct one; never put the answer's name in the scenario.
+- Wrong reasons are plausible sentences, some true but irrelevant. Take the correct reason's wording from the material, paraphrased to fit the budget below.
+- Options of similar length and structure; vary the position of the correct one when displayed; never put the answer's name in the scenario.
 - **Recall before recognition.** On post-test and review items, show the scenario first and let the student commit to an answer before the options appear: type it when the answer is a short name or number (match leniently), otherwise think and press "Show options". Pre-tests stay plain multiple choice.
+
+**Write the options as a set, starting with the correct one.** In generated questions the correct option is usually the most detailed one, because the writer explains what it believes and dismisses the rest. A student who knows nothing can then pick the most careful-sounding option. So:
+
+1. **A budget for the whole set, set by the correct entry.** An answer is a name, a value or a short phrase. A reason is one sentence with one claim and at most one "because", about 20 words (about 40 characters in Chinese or Japanese). No examples, no hedges such as "usually" or "in most cases", no "which means". Every entry in the set then shares this budget, so the correct one is not shorter or longer by design.
+2. **The teaching goes into the feedback, not the options.** Why the answer is right goes in `e`; why each wrong one is wrong goes in `m`. Both appear after answering. An option that goes on to examples, mechanisms or consequences gives the answer away.
+3. **Wrong entries on the same template.** Same sentence shape, same length budget, terms as precise as the correct one and taken from the same pages, and each one a real misconception. Do not pad a wrong entry to make it longer: filler reads as filler. If a misconception cannot be stated as specifically, use another one.
+4. **Read the set without the scenario.** If one option sounds more careful, more qualified or more technical than the others, rewrite the set. `scripts/cue_check.py` measures length; this read catches what the script misses.
 
 ## "I guessed"
 

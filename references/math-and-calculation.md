@@ -29,7 +29,7 @@ Write formulas as LaTeX in the bank and convert them at build time (MathML needs
 ## Question types for derivations
 
 - **Order the steps**: shuffled lines of a derivation from the homework or slides; the student puts them in order. Store alternative valid orders (`alt`) when two steps commute.
-- **Find the wrong line**: a worked derivation with one plausible error (a dropped square, a sign, a wrong limit); the student picks the line and the reason. Use it later in a chapter, after correct examples.
+- **Find the wrong line**: a worked derivation with one plausible error (a dropped square, a sign, a wrong limit); the student picks the line and the reason (reason options follow the option rules in `question-design.md`). Use it later in a chapter, after correct examples.
 - Both are easier to start than a blank derivation and train the logic the exam grades.
 
 Generate the hint ladder from each template (formula and page → first step → expression with numbers substituted → full solution) rather than writing it by hand.
