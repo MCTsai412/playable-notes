@@ -18,11 +18,11 @@ Read this file fully, then the references when you reach the step that names the
 
 Read every file the student gave. Extract text with page numbers (for PDFs or slides, keep a `PAGE n` marker per page) so every later fact can carry a citation like `L4 p.37` (a short name per source file, plus the page). Check the markers against the page numbers printed on the slides: damaged PDFs can shift every later page.
 
-First write a **concept inventory**: go page by page and list every concept, definition, formula, method, measure and procedure with its page, as a table, without summarising (a cheaper model is fine for this). Summaries keep what is easy to ask about and drop the rest; the first game built from a summary missed most of a page of distance measures. The inventory is what step 4 must cover.
+First write a **concept inventory**: go page by page and list every concept, definition, formula, method, measure and procedure with its page, as a table, without summarising (a cheaper model is fine for this). Summaries keep what is easy to ask about and drop the rest. The inventory is what step 4 must cover.
 
 Then write a fact sheet to a file in the working folder (e.g. `fact-sheet.md`), together with the extracted page texts, so a checker can use them in step 4: per chapter, the concepts, the definitions, the rules of thumb, the pros and cons the material lists, the procedures (algorithms, proofs, derivations, calculations), each with its page. This is the only source the questions may draw on. If the material does not say something, the game does not teach it as fact. When a question needs an inference beyond the slides, label its answer "Inference — not stated in the material".
 
-If the course has formulas, read `references/math-and-calculation.md` now: extracted formulas are garbled and must be rewritten and checked against the page images.
+If the course has formulas, read `references/math-and-calculation.md` now: formulas are read from the page images, because text extraction garbles them.
 
 If there are past exams or sample questions, study them closely: **the game's questions should sound like the real exam.** Note the question style (scenarios with characters? short definitions? calculations? "which method and why"?), recurring characters or company names, and what the teacher seems to care about. This matters more than any game feature.
 
@@ -32,7 +32,7 @@ Ask only what you cannot infer, in one short round:
 - Exam date (it sets the review schedule) and format (multiple choice, short answer, hand calculation, open book, cheat sheet or calculator allowed?).
 - Which chapters are in scope, and which feel hardest.
 - Language of questions (match the exam) and of the interface.
-- Where they will play (phone on the bus, laptop at a desk) and for how long per session.
+- Where they will play (phone on the bus, laptop at a desk), for how long per session, and how many questions a day they can realistically do (it limits the review schedule).
 - What kind of games they enjoy, if they want to say. This is the best seed for the concept.
 
 If the student says "just make it", decide yourself and say what you assumed.
@@ -52,7 +52,7 @@ Read `references/question-design.md`. In short:
 - On post-test and review items the student commits to an answer before the options appear.
 - Every question has an "I guessed" toggle. It never lowers the score; it sends the concept to review.
 - A few free-response questions per chapter, self-graded by ticking the idea units of a model answer.
-- Every question carries an explanation shown right after answering: the deciding principle with its page, and what is wrong with the option the student chose. It also has a hint ladder that ends in a worked solution.
+- Every question carries an explanation shown right after answering: the deciding principle with its page, and what is wrong with the option the student chose. It also has a hint ladder; on numeric questions the ladder ends in a worked solution.
 - If the exam calculates, so does the game: numeric answers with tolerance, generated variants, and answers computed by code (`references/math-and-calculation.md`).
 
 Then verify: run `scripts/cue_check.py` on the bank exported as JSON (see the cue checks in `references/question-design.md`) and fix what fails, then give the fact sheet's source text and the question bank to a separate checker (a cheaper model is fine) with the verification brief there. Ask it to reply in text rather than write files. Fix or drop what fails, and tell the student what was dropped. After the last change, check again whatever changed. Do not ship unverified answers.
@@ -85,11 +85,11 @@ Play it in a browser (serve large files from localhost), drive every workshop fr
 
 ## Who does what
 
-If you can start subagents, split the work; most of it does not need your strongest model. If you cannot, do the same steps yourself, in the same order.
+Subagents pay off when the course has several chapters, each big enough to repay an agent reading its pages again; then split the work as below, and most of it does not need your strongest model. For one or two short chapters, or without subagents, do the writing steps yourself in the same order; the source check still goes to a separate checker when you can start one.
 
 - **You (the main agent):** the student's questions, the concept inventory's scope, the coverage gate, the game concept, the engine, and putting the pieces together. These need judgement across the whole course.
-- **Writers, one per chapter, in parallel (a mid-tier model):** each gets the fact sheet and page texts of its own chapter, the exam-style notes, the data fields and one finished example question, never the whole course. It writes the stem, the correct answer and reason (short, to the template in `references/question-design.md`), the explanation and the hints. The explaining goes into the explanation, never into the correct option. Split by chapter, not by task: every agent you add must read its source again, so three agents on one chapter cost three readings.
-- **A second writer for wrong options and their notes (`m`):** give it each question with its correct answer and reason, the chapter's fact sheet, and the page texts. Wrong entries follow the same template and length budget as the correct one and are as specific, never padded. Across the bank, the correct entry should be the longest, the shortest and in between about equally often. Notes state only what the page text says: check each against the page, not against the fact sheet's summary. The author of the correct answer tends to make it the longest and the most careful; in one tested game the correct reason was the longest in 82% of items, so a student could pass by picking the longest.
+- **Writers, one per chapter, in parallel (a mid-tier model):** each gets the fact sheet and page texts of its own chapter (formulas from the fact sheet's LaTeX, since page text loses fraction bars), the exam-style notes, the data fields and one finished example question, never the whole course. It writes the stem, the correct answer and reason (short, to the template in `references/question-design.md`), the explanation and the hints. The explaining goes into the explanation, never into the correct option. Split by chapter, not by task (the wrong options below are the one exception): every agent you add must read its source again, so three agents on one chapter cost three readings.
+- **A second writer for wrong options and their notes (`m`):** give it each question with its correct answer and reason, the chapter's fact sheet, and the page texts. Wrong entries follow the same template and length budget as the correct one and are as specific, never padded. Across the bank, the correct entry should be the longest, the shortest and in between about equally often. Notes state only what the page text says: check each against the page, not against the fact sheet's summary. The author of the correct answer tends to make it the longest and the most careful, and then a student can pass by picking the longest.
 - **Scripts, not models:** cue checks (`scripts/cue_check.py`), calculation answers, coverage counts, page-marker checks. They cost nothing and do not miss.
 - **Checkers (a cheap model):** source agreement, with the brief in `references/question-design.md`, sending back text. A model that looks at screenshots judges the visuals; treat its reports as leads and measure them in the browser before changing anything.
 
@@ -100,7 +100,7 @@ Every writer works in its own folder, scratch scripts included, and writes only 
 - **Facts only from the material, with pages.** A review game that teaches one wrong fact costs more than it gains, and the student cannot tell which one.
 - **Cover everything, or say what is missing.** A student who finishes the game believes they have reviewed the course. A skipped concept is invisible to them, so every gap must be listed.
 - **The exam's style beats the game's style.** If the teacher writes scenario questions, the game writes scenario questions, even inside a fantasy theme.
-- **Progress counts what the student did unaided.** Mastery, stars, unlocks and the review schedule count only *clean* answers and workshop steps: right on the first try, without the worked solution, not marked "I guessed". Anything else is "seen" and comes back later. Otherwise the cheapest way through is to guess until the answer is shown, which feels like progress and teaches nothing.
+- **Progress counts what the student did unaided.** Mastery, stars, shop unlocks and the review schedule count only *clean* answers and workshop steps: right on the first try, with at most hint layers 1–2, not marked "I guessed". Any other answer is "seen" and comes back later. The one thing that does not wait for clean answers is the next chapter: it opens when the previous pre-test is done, right or wrong. Without this rule the cheapest way through is to guess until the answer is shown, which feels like progress and teaches nothing.
 - **Never punish.** No losing points, no lives that lock content, no forced timers, nothing lost by missing a day. Frustration ends review sessions; the student should always be able to keep going.
 - **Don't reproduce the course material wholesale.** Paraphrase and cite pages; quote only short definitions. If the student wants to share or publish the game, remind them the questions are derived from their teacher's material.
 - **No personal data in the game.** Not the student's name, school or teacher unless they ask.

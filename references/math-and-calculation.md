@@ -4,7 +4,7 @@ Read this when the exam asks students to calculate, derive or prove: statistics,
 
 ## Formulas in the source
 
-- PDF text extraction flattens formulas (fractions, sub- and superscripts, integrals become strings like `∫ ∞ −∞ g(t)e−j2πftdt`). Rewrite every formula in the fact sheet as LaTeX. This is a transcription, so it can be wrong: render the pages that hold formulas to images and have a vision-capable checker compare each LaTeX formula with the page picture.
+- PDF text extraction flattens formulas (fractions, sub- and superscripts, integrals become strings like `∫ ∞ −∞ g(t)e−j2πftdt`). Render the pages that hold formulas to images and write each formula in the fact sheet as LaTeX from the picture, not from the extracted text. A transcription can still be wrong, so have a vision-capable checker compare each LaTeX formula with its page picture.
 - Slides contain typos and disagree with textbooks (a sign flipped, `∩` printed for `⊕`, `1/N` and `1/(N−1)` mixed). Keep a list. Teach the slide's version; when the slide is plainly a typo, add one sentence with the standard form to the explanation, labelled "Inference — not stated in the material", and show the list to the student as a pre-exam warning.
 
 ## Showing math
@@ -28,7 +28,7 @@ Write formulas as LaTeX in the bank and convert them at build time (MathML needs
 
 ## Question types for derivations
 
-- **Order the steps**: shuffled lines of a derivation from the homework or slides; the student puts them in order. Store alternative valid orders (`alt`) when two steps commute.
+- **Order the steps**: shuffled lines of a derivation from the homework or slides; the student puts them in order. When steps commute, store the other valid orders (`alt`), or give each step a rank and let steps of equal rank swap.
 - **Find the wrong line**: a worked derivation with one plausible error (a dropped square, a sign, a wrong limit); the student picks the line and the reason (reason options follow the option rules in `question-design.md`). Use it later in a chapter, after correct examples.
 - Both are easier to start than a blank derivation and train the logic the exam grades.
 
