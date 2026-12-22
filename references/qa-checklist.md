@@ -29,16 +29,18 @@ Ask for the symptom before changing code: which screen and step, what they press
 - [ ] Post-test and review items ask for the answer before showing options.
 - [ ] "I guessed" never lowers the score and puts the concept in the review queue.
 - [ ] Explanations say why the chosen wrong option is wrong.
-- [ ] Hint ladder: layers 1–3 on request and after a miss; layer 4 only after an attempt following layer 3; an answer through layer 4 is not counted as mastered.
+- [ ] Hint ladder: layers 1–3 on request; a missed choice question shows its explanation and moves on; a missed numeric question or workshop step opens the next layer, with layer 4 only after an attempt following layer 3; an answer that used layer 3 or 4 is not counted as mastered.
 - [ ] Free response: idea units to tick; "partly" is not mastered.
 - [ ] Every workshop: subgoal rail with pages; each step asks for its reason; revealed steps must be re-entered and come back later; rounds fade from the worked example to blank problems; the recap asks for the subgoal order first.
 - [ ] Every workshop is driven from first to last step by a script at phone width (~375px), once with full-width digits.
-- [ ] Review queue: move the clock forward a day (or edit the save) and check that due concepts appear, a miss shortens the gap, and stars and unlocks count only clean answers.
+- [ ] Review queue: move the clock forward a day (or edit the save) and check that due concepts appear, a miss shortens the gap, stars and shop unlocks count only clean answers, and the next chapter opens after the pre-test even when it went badly.
 - [ ] Math (if any): formulas render on desktop and phone without overflow; numeric answers accept tolerance and simple expressions; each slip message appears for its value.
 - [ ] Questions added after release: an old half-finished save loads, and its stars, unlocks, badges, currency and review queue are unchanged.
 - [ ] Speed round (if any): locked until concepts are mastered; timer pauses on a miss; exit stops the timer.
 - [ ] Report: empty state; mastery bars; today's reviews; study plan with pages; copy buttons work or fall back.
 - [ ] Save: reload keeps progress; backup download or code copy works; import restores; reset asks twice.
+- [ ] Failed upgrade: force an error while an old save loads; the old progress is still there after a reload and another answer.
+- [ ] Daily limit (if set): reviews leave room for new material, carried-over concepts are counted, and nothing locks when the limit is reached.
 - [ ] No console errors on any route.
 
 ## Look

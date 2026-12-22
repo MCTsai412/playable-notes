@@ -39,7 +39,7 @@ The fixed layer is what improves exam results. The variable layer is what keeps 
 1. **Read the material**, list every concept page by page, and write a fact sheet in which every item carries a page citation. Past exams are studied for question style.
 2. **Ask a few questions** (exam date and format, scope, language, device), or infer them when the student says "just make it".
 3. **Invent a concept** using a variation deck of five axes, and pitch it in 4–6 lines before building.
-4. **Write and verify the questions**, covering every concept in the list. Writers work one chapter each in parallel, a second writer adds the wrong options, a script checks for answer giveaways (such as the correct option being the longest too often), and a separate model checks every keyed answer and citation against the source text. Anything that fails is fixed or dropped.
+4. **Write and verify the questions**, covering every concept in the list. On larger courses, writers work one chapter each in parallel and a second writer adds the wrong options. A script checks for answer giveaways (such as the correct option being the longest too often), and a separate model checks every keyed answer and citation against the source text. Anything that fails is fixed or dropped.
 5. **Build workshops** for hand-worked procedures such as algorithms, derivations and calculations.
 6. **Add pictures, rewards, the report and saving**, all following the rules in `references/`.
 7. **Build, play-test and check** against a QA checklist that lists bugs found in real games, then deliver.
